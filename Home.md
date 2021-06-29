@@ -8,3 +8,53 @@
 3. Che differenza c'è tra socket.io e Ajax?
 4. Cosa succede se il Browser non supporta websocket?
 
+# Il progetto
+
+Per prima cosa crea una struttura di cartelle come la seguente
+> * socket-io-client (usa il comando ng new socket-io-client)
+> * socket-io-server
+
+##Il server
+
+entra nella cartella server_socketio e inizializza il progetto e installa le librerie
+
+> npm init
+> npm i express socket.io
+
+```Javascript
+const express = require('express');
+const app = express();
+const cors = require ('cors');
+app.use(cors());
+
+const httpServer = require("http").createServer(app);
+const options = { 
+ cors: {
+    origin: "https://4200-purple-buzzard-fxtm6ont.ws-eu08.gitpod.io",
+    methods: ["GET", "POST"]
+  }
+};
+
+const port = 3000;
+const io = require("socket.io")(httpServer, options);
+
+// Per ogni client connesso
+io.on('connection', socket => {
+    console.log('Socket: client connected');
+    //Invio il messaggio ricevuto a tutti i client
+    socket.on('new-message', (message) => { 
+      socket.emit('resp-message', message);
+      console.log(message);
+    });
+});
+
+app.get('/', (req, res) => {
+  res.send('Hello World!')
+})
+
+httpServer.listen(port, () => {
+  console.log(`Example app listening at http://localhost:${port}`)
+})
+```
+
+
