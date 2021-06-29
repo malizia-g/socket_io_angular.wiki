@@ -191,5 +191,12 @@ export class AppComponent {
   }
 }
 
+### Modifica il file app.component.html
+```Typescript
+<input  (keyup)="$event.keyCode == 13 && sendMessage(message)" #message/>
+<button (click)="sendMessage(message)">Send Message</button>
 
-
+<div *ngFor = "let message of messageList">
+  {{message}}
+</div>
+```
