@@ -190,7 +190,7 @@ export class AppComponent {
     message.value="";
   }
 }
-
+```
 ### Modifica il file app.component.html
 ```Typescript
 <input  (keyup)="$event.keyCode == 13 && sendMessage(message)" #message/>
