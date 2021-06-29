@@ -18,8 +18,8 @@ Per prima cosa crea una struttura di cartelle come la seguente
 
 entra nella cartella server_socketio e inizializza il progetto e installa le librerie
 
-> npm init
-> npm i express socket.io cors
+> * npm init
+> * npm i express socket.io cors
 
 ```Javascript
 const express = require('express');
@@ -29,7 +29,7 @@ app.use(cors());
 const httpServer = require("http").createServer(app);
 const options = { 
  cors: {
-    origin: "https://4200-purple-buzzard-fxtm6ont.ws-eu08.gitpod.io",
+    origin: "INDIRIZZO_DEL_SERVER_INTERFACCIA oppure *",
     methods: ["GET", "POST"]
   }
 };
@@ -52,7 +52,7 @@ app.get('/', (req, res) => {
 })
 
 httpServer.listen(port, () => {
-  console.log(`Example app listening at http://localhost:${port}`)
+  console.log(`Example app listening ...`)
 })
 ```
 
@@ -66,7 +66,7 @@ Si specifica l'indirizzo del client che genera l'interfaccia per le richieste CO
 ```Javascript
 const options = { 
  cors: {
-    origin: "https://4200-purple-buzzard-fxtm6ont.ws-eu08.gitpod.io",
+    origin: "INDIRIZZO_DEL_SERVER_INTERFACCIA oppure *",
     methods: ["GET", "POST"]
   }
 };
@@ -90,3 +90,64 @@ io.on('connection', socket => {
     });
 });
 ```
+
+## Il Client
+per il client Angular useremo la seguente libreria: [https://www.npmjs.com/package/ngx-socket-io](https://www.npmjs.com/package/ngx-socket-io)
+
+`npm install ngx-socket-io` per l'installazione
+
+> file: app.module.ts 
+Importiamo ngx-socket-iot
+```Typescript
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+
+import { AppComponent } from './app.component';
+
+import { SocketIoModule, SocketIoConfig } from 'ngx-socket-io';
+import { ChatService } from './chat-service.service';
+
+//Qui si dichiara la configurazione di Socket.io
+const config: SocketIoConfig = {
+  url: 'TUO_URL',
+  options: {},
+  /*options: { transports: ['websocket', 'polling', 'flashsocket'] } <- da provare nel caso dia problemi CORS */
+};
+
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    SocketIoModule.forRoot(config) //Aggiungi SocketIo tra le librerie
+  ],
+  providers: [ChatService],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+```
+
+### Crea un servizio chat.service.ts
+
+```Typescript
+
+import { Injectable } from '@angular/core';
+import { Socket } from 'ngx-socket-io';
+import { map } from 'rxjs/operators';
+import { Observable } from 'rxjs';
+
+@Injectable()
+export class ChatService {
+  constructor(private socket: Socket) {}
+
+  sendMessage(msg: string) {
+    this.socket.emit('new-message', msg);
+  }
+  getMessage() : Observable<string> {
+    return this.socket.fromEvent('resp-message');
+  }
+}
+
+````
+
