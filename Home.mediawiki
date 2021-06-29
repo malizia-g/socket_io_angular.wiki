@@ -201,7 +201,3 @@ export class AppComponent {
 </div>
 ```
 
-<script src="http://gist-it.appspot.com/malizia-g/socket_io_angular/blob/master/socket-io-client/src/app/app.component.html"></script>
-
-
-
