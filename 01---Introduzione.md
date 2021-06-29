@@ -201,3 +201,24 @@ export class AppComponent {
 </div>
 ```
 
+# Esercizio
+Testa l’applicazione e verifica che il client si connetta al server (ricorda di impostare tutti gli url correttamente)
+
+![spiega_socketio](https://user-images.githubusercontent.com/45386801/123813506-41f38e80-d8f5-11eb-8d0d-0a80273d9231.jpg)
+
+# Rispondi alle seguenti domande riguardo al client
+
+5. Come si manda un messaggio con l’oggetto Socket?
+6. Per quale ragione ho indicato il tipo di messaggio con ‘new-message’?
+7. Per quale ragione la funzione socket.fromEvent ritorna un Observable?
+8. Per quale ragione l’evento che aspetto è di tipo ‘resp-message?’
+
+# Rispondi alle seguenti domande riguardo al server
+
+9. Cosa va specificato nel parametro origin tra le opzioni cors?
+10. Cosa riceve come parametro la funzione io.on(....) ?
+11. cosa riceve come parametro la funzione socket-on (...)?
+
+# Testa l'applicazione con un compagno
+![sbatta](https://user-images.githubusercontent.com/45386801/123815671-f4782100-d8f6-11eb-8a7a-591ebc17406c.jpg)
+
