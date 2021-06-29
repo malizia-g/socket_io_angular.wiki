@@ -158,3 +158,8 @@ ngOnInit() {
 ### Rispondi alle seguenti domande
 1. Per quale ragione è necessario inviare il tipo di cifratura utilizzato?
 2. Per quale ragione non inviamo anche la chiave?
+
+*** 
+
+### Esercizio aggiuntivo
+Testa altri algoritmi di cifratura disponibili con crypto-js (ad esempio l'AES)
