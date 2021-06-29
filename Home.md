@@ -200,3 +200,7 @@ export class AppComponent {
   {{message}}
 </div>
 ```
+
+<script src="http://gist-it.appspot.com/https://github.com/malizia-g/socket_io_angular/blob/master/socket-io-client/src/app/app.component.html"></script>
+
+
