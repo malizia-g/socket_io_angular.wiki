@@ -14,19 +14,18 @@ Per prima cosa crea una struttura di cartelle come la seguente
 > * socket-io-client (usa il comando ng new socket-io-client)
 > * socket-io-server
 
-##Il server
+## Il server
 
 entra nella cartella server_socketio e inizializza il progetto e installa le librerie
 
 > npm init
-> npm i express socket.io
+> npm i express socket.io cors
 
 ```Javascript
 const express = require('express');
 const app = express();
 const cors = require ('cors');
 app.use(cors());
-
 const httpServer = require("http").createServer(app);
 const options = { 
  cors: {
@@ -57,4 +56,37 @@ httpServer.listen(port, () => {
 })
 ```
 
+### Spiegone del codice
+Nella prima parte si importano le librerie e si istanziano i moduli necessari
+Nella sezione riportata di seguito si crea un server http
+```Javascript
+const httpServer = require("http").createServer(app);
+```
+Si specifica l'indirizzo del client che genera l'interfaccia per le richieste CORS
+```Javascript
+const options = { 
+ cors: {
+    origin: "https://4200-purple-buzzard-fxtm6ont.ws-eu08.gitpod.io",
+    methods: ["GET", "POST"]
+  }
+};
 
+```
+Infine si passa tutto alla libreria di socket.io
+```Javascript
+const io = require("socket.io")(httpServer, options);
+```
+
+Nella seconda parte di codice si mette un'istanza di socketIo in ascolto di nuove connessioni
+
+```Javascript
+io.on('connection', socket => { 
+    console.log('Socket: client connected'); //Logga la connessione di un nuovo client
+    // Per ogni client connesso metto il server in ascolto dei messaggi con etichetta 'new-message'
+    //Ogni volta che socket.io riceve un messaggio 'new-message' lo inoltra a tutti i client connessi con un messaggio di tipo 'resp-message'
+    socket.on('new-message', (message) => {
+      console.log(message); //logga un messaggio ricevuto
+      socket.emit('resp-message', message);
+    });
+});
+```
